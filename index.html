@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Smart Adventure Box - Belajar Budaya Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', 'Comic Neue', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f3b2c 0%, #1b5e3f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: #0a2e22;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 3px solid #ffb74d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            color: #ffb74d;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            font-size: 1.6rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #ffb74d;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #0a2e22;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: #ff9800;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .sound-btn {
+            background: #2e7d64;
+            border: 2px solid #ffb74d;
+            color: white;
+        }
+
+        .sound-btn:hover {
+            background: #1b5e3f;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pengertian-card {
+            background: linear-gradient(135deg, #ffd89b, #ffb74d);
+            border-radius: 40px;
+            padding: 30px;
+            margin-bottom: 35px;
+            color: #0a2e22;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+
+        .pengertian-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pengertian-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pulau-menu {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pulau-menu h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+        }
+
+        .pulau-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .pulau-btn {
+            background: linear-gradient(135deg, #ffb74d, #ff9800);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 60px;
+            color: #0a2e22;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .pulau-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .pulau-btn.active {
+            background: linear-gradient(135deg, #2e7d64, #1b5e3f);
+            color: white;
+            border: 2px solid #ffb74d;
+        }
+
+        .peta-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 40px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .peta-title {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ffd89b;
+            font-weight: bold;
+        }
+
+        .provinsi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 10px;
+            min-height: 200px;
+        }
+
+        .provinsi-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        .provinsi-grid::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        .provinsi-grid::-webkit-scrollbar-thumb {
+            background: #ffb74d;
+            border-radius: 10px;
+        }
+
+        .provinsi-card {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            color: #0a2e22;
+            text-align: center;
+            padding: 15px 8px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid #ffb74d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .provinsi-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: linear-gradient(135deg, #ffb74d, #ff9800);
+            color: white;
+            border-color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* EMPTY STATE - DITENGAH */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.15);
+            border-radius: 30px;
+            margin: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state span {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #0a2e22;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 10px;
+        }
+
+        .budaya-detail {
+            background: white;
+            border-radius: 32px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .budaya-detail.show {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .budaya-detail h3 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1b5e3f;
+        }
+
+        .budaya-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .budaya-item {
+            background: linear-gradient(135deg, #f9f9f9, #f0f0f0);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 4px solid #ffb74d;
+        }
+
+        .budaya-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .budaya-item h4 {
+            color: #ff9800;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .budaya-item p {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1b5e3f;
+        }
+
+        .budaya-item .gambar-budaya {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-start-game {
+            background: linear-gradient(135deg, #ffd89b, #ffb74d);
+            color: #0a2e22;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-start-game:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ffb74d, #ff9800);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Game Styles */
+        .game-header {
+            background: linear-gradient(135deg, #ffb74d, #ff9800);
+            padding: 15px 24px;
+            border-radius: 30px;
+            color: #0a2e22;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .info-badge {
+            background: #0a2e22;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .session-box {
+            background: #ffd89b;
+            color: #0a2e22;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .timer-box {
+            background: #0a2e22;
+            color: #ffb74d;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .timer-box.warning {
+            background: #c62828;
+            color: white;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .question-area {
+            background: white;
+            border-radius: 32px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2d3748;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #ffb74d;
+            border-radius: 60px;
+            padding: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ffb74d;
+            color: #0a2e22;
+        }
+
+        .option-btn.correct {
+            background: #2e7d32 !important;
+            border-color: #2e7d32 !important;
+            color: white !important;
+        }
+
+        .option-btn.wrong {
+            background: #c62828 !important;
+            border-color: #c62828 !important;
+            color: white !important;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-next, .btn-next-session {
+            background: #ffb74d;
+            color: #0a2e22;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-next:hover, .btn-next-session:hover {
+            background: #ff9800;
+            transform: scale(1.02);
+        }
+
+        .result-area {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 40px;
+        }
+
+        .final-score {
+            font-size: 2.2rem;
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .apresiasi {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .session-complete {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .provinsi-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .pulau-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            .pengertian-card h2 {
+                font-size: 1.3rem;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .empty-state p {
+                font-size: 1rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <span>🎮</span> Smart Adventure Box | Belajar Budaya Indonesia
+    </div>
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="showPage('materi')">🗺️ Peta Budaya</button>
+        <button class="nav-btn" onclick="showPage('game')">🎮 Mulai Game</button>
+        <button class="nav-btn sound-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Sound ON</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- HALAMAN MATERI -->
+    <div id="materiPage" class="page active">
+        <div class="pengertian-card">
+            <h2>
+                <span>🌏</span> Apa itu Keragaman Budaya? <span>🌏</span>
+            </h2>
+            <p><strong>Keragaman budaya Indonesia</strong> adalah keberagaman suku bangsa, bahasa, rumah adat, pakaian adat, makanan khas, dan senjata tradisional yang tersebar dari Sabang sampai Merauke. Indonesia memiliki <strong>lebih dari 1.300 suku bangsa</strong>! <strong>"Bhinneka Tunggal Ika"</strong> artinya "Berbeda-beda tetapi tetap satu" menjadi semboyan pemersatu bangsa. Yuk, kita jelajahi budaya Nusantara! 🎉</p>
+        </div>
+
+        <!-- MENU PULAU -->
+        <div class="pulau-menu">
+            <h3>🗺️ Pilih Pulau Dulu Yuk! 🗺️</h3>
+            <div class="pulau-buttons">
+                <button class="pulau-btn" data-pulau="sumatera" onclick="filterProvinsi('sumatera')">🏝️ Sumatera</button>
+                <button class="pulau-btn" data-pulau="jawa" onclick="filterProvinsi('jawa')">🌾 Jawa</button>
+                <button class="pulau-btn" data-pulau="kalimantan" onclick="filterProvinsi('kalimantan')">🌳 Kalimantan</button>
+                <button class="pulau-btn" data-pulau="sulawesi" onclick="filterProvinsi('sulawesi')">⛰️ Sulawesi</button>
+                <button class="pulau-btn" data-pulau="bali_nusa" onclick="filterProvinsi('bali_nusa')">🏝️ Bali & Nusa</button>
+                <button class="pulau-btn" data-pulau="maluku_papua" onclick="filterProvinsi('maluku_papua')">🦜 Maluku & Papua</button>
+            </div>
+        </div>
+
+        <div class="peta-container">
+            <div class="peta-title">✨ Klik Provinsi untuk melihat budayanya! ✨</div>
+            <div class="provinsi-grid" id="provinsiGrid">
+                <div class="empty-state">
+                    <span>🗺️</span>
+                    <p>👈 Silakan pilih pulau terlebih dahulu! 👉</p>
+                </div>
+            </div>
+            <div id="budayaDetail" class="budaya-detail"></div>
+        </div>
+
+        <button class="btn-start-game" onclick="startGameFromMateri()">🎮 Mulai Petualangan Game 🎮</button>
+    </div>
+
+    <!-- HALAMAN GAME -->
+    <div id="gamePage" class="page">
+        <div id="gameContainer"></div>
+    </div>
+</div>
+
+<script>
+    // ==================== DATA BUDAYA 34 PROVINSI ====================
+    const semuaProvinsi = {
+        // Sumatera
+        "Aceh": { pulau: "sumatera", rumah: "Rumoh Aceh", pakaian: "Ulee Balang", makanan: "Mie Aceh", senjata: "Rencong", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍜", gambarSenjata: "⚔️" },
+        "Sumatera Utara": { pulau: "sumatera", rumah: "Rumah Bolon", pakaian: "Ulos", makanan: "Bika Ambon", senjata: "Piso Gaja Dompak", gambarRumah: "🏠", gambarPakaian: "🧣", gambarMakanan: "🍰", gambarSenjata: "🗡️" },
+        "Sumatera Barat": { pulau: "sumatera", rumah: "Rumah Gadang", pakaian: "Bundo Kanduang", makanan: "Rendang", senjata: "Keris", gambarRumah: "🏛️", gambarPakaian: "👗", gambarMakanan: "🍖", gambarSenjata: "🔪" },
+        "Riau": { pulau: "sumatera", rumah: "Rumah Melayu", pakaian: "Kebaya Laboh", makanan: "Gulai Ikan Patin", senjata: "Badik", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🐟", gambarSenjata: "🗡️" },
+        "Jambi": { pulau: "sumatera", rumah: "Kajang Leko", pakaian: "Baju Kurung", makanan: "Tempoyak", senjata: "Keris Sikin", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥫", gambarSenjata: "🔪" },
+        "Sumatera Selatan": { pulau: "sumatera", rumah: "Rumah Limas", pakaian: "Aesan Gede", makanan: "Pempek", senjata: "Keris Naga", gambarRumah: "🏛️", gambarPakaian: "👑", gambarMakanan: "🍢", gambarSenjata: "🗡️" },
+        "Bengkulu": { pulau: "sumatera", rumah: "Bubungan Lima", pakaian: "Pakaian Andalas", makanan: "Pendap", senjata: "Keris Sekam", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥘", gambarSenjata: "🔪" },
+        "Lampung": { pulau: "sumatera", rumah: "Nuwo Sesat", pakaian: "Siger", makanan: "Seruit", senjata: "Keris Lampung", gambarRumah: "🏠", gambarPakaian: "👑", gambarMakanan: "🍲", gambarSenjata: "🗡️" },
+        "Kep. Bangka Belitung": { pulau: "sumatera", rumah: "Rumah Rakit", pakaian: "Paksian", makanan: "Mie Belitung", senjata: "Parang", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍜", gambarSenjata: "🔪" },
+        "Kep. Riau": { pulau: "sumatera", rumah: "Rumah Melayu", pakaian: "Kebaya Laboh", makanan: "Gonggong", senjata: "Keris Melayu", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🐚", gambarSenjata: "🗡️" },
+        // Jawa
+        "Banten": { pulau: "jawa", rumah: "Rumah Badui", pakaian: "Pakaian Badui", makanan: "Sate Bandeng", senjata: "Golok", gambarRumah: "🏠", gambarPakaian: "👕", gambarMakanan: "🍢", gambarSenjata: "🔪" },
+        "DKI Jakarta": { pulau: "jawa", rumah: "Rumah Kebaya", pakaian: "Pakaian Betawi", makanan: "Kerak Telor", senjata: "Golok Betawi", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍳", gambarSenjata: "🗡️" },
+        "Jawa Barat": { pulau: "jawa", rumah: "Rumah Kasepuhan", pakaian: "Pangsi", makanan: "Nasi Liwet", senjata: "Kujang", gambarRumah: "🏛️", gambarPakaian: "👕", gambarMakanan: "🍚", gambarSenjata: "🔪" },
+        "Jawa Tengah": { pulau: "jawa", rumah: "Joglo", pakaian: "Kebaya", makanan: "Gudeg", senjata: "Keris", gambarRumah: "🏛️", gambarPakaian: "👘", gambarMakanan: "🍛", gambarSenjata: "🗡️" },
+        "DI Yogyakarta": { pulau: "jawa", rumah: "Joglo", pakaian: "Kebaya", makanan: "Gudeg", senjata: "Keris", gambarRumah: "🏛️", gambarPakaian: "👘", gambarMakanan: "🍛", gambarSenjata: "🗡️" },
+        "Jawa Timur": { pulau: "jawa", rumah: "Joglo", pakaian: "Pesa'an", makanan: "Rawon", senjata: "Keris", gambarRumah: "🏛️", gambarPakaian: "👕", gambarMakanan: "🍲", gambarSenjata: "🗡️" },
+        // Bali & Nusa
+        "Bali": { pulau: "bali_nusa", rumah: "Bale", pakaian: "Kebaya Bali", makanan: "Babi Guling", senjata: "Keris Bali", gambarRumah: "🏛️", gambarPakaian: "👘", gambarMakanan: "🐖", gambarSenjata: "🗡️" },
+        "NTB": { pulau: "bali_nusa", rumah: "Dalam Loka", pakaian: "Pakaian Samawa", makanan: "Ayam Taliwang", senjata: "Keris Sumbawa", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍗", gambarSenjata: "🔪" },
+        "NTT": { pulau: "bali_nusa", rumah: "Mbaru Niang", pakaian: "Tenun Ikkat", makanan: "Se'i", senjata: "Belu", gambarRumah: "🏠", gambarPakaian: "🧣", gambarMakanan: "🥩", gambarSenjata: "🗡️" },
+        // Kalimantan
+        "Kalimantan Barat": { pulau: "kalimantan", rumah: "Rumah Panjang", pakaian: "Pakaian Dayak", makanan: "Bubur Pedas", senjata: "Mandau", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥣", gambarSenjata: "🔪" },
+        "Kalimantan Tengah": { pulau: "kalimantan", rumah: "Rumah Betang", pakaian: "Pakaian Dayak", makanan: "Kalumpe", senjata: "Mandau", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥬", gambarSenjata: "🗡️" },
+        "Kalimantan Selatan": { pulau: "kalimantan", rumah: "Rumah Banjar", pakaian: "Babaju Kun", makanan: "Soto Banjar", senjata: "Mandau", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍲", gambarSenjata: "🔪" },
+        "Kalimantan Timur": { pulau: "kalimantan", rumah: "Rumah Lamin", pakaian: "Pakaian Dayak", makanan: "Amplang", senjata: "Mandau", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍘", gambarSenjata: "🗡️" },
+        "Kalimantan Utara": { pulau: "kalimantan", rumah: "Rumah Panjang", pakaian: "Pakaian Dayak", makanan: "Nasi Kenta", senjata: "Mandau", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍚", gambarSenjata: "🔪" },
+        // Sulawesi
+        "Sulawesi Utara": { pulau: "sulawesi", rumah: "Rumah Pewaris", pakaian: "Laku Tepu", makanan: "Tinutuan", senjata: "Parang", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥣", gambarSenjata: "🔪" },
+        "Gorontalo": { pulau: "sulawesi", rumah: "Dulohupa", pakaian: "Mukuta", makanan: "Binte Biluhuta", senjata: "Tombak", gambarRumah: "🏠", gambarPakaian: "👑", gambarMakanan: "🌽", gambarSenjata: "🔱" },
+        "Sulawesi Tengah": { pulau: "sulawesi", rumah: "Tambi", pakaian: "Pakaian Kaili", makanan: "Sambal Tuma", senjata: "Parang", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🌶️", gambarSenjata: "🔪" },
+        "Sulawesi Barat": { pulau: "sulawesi", rumah: "Boyang", pakaian: "Pakaian Mandar", makanan: "Jepa", senjata: "Badik", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥟", gambarSenjata: "🗡️" },
+        "Sulawesi Selatan": { pulau: "sulawesi", rumah: "Tongkonan", pakaian: "Baju Bodo", makanan: "Coto Makassar", senjata: "Badik", gambarRumah: "🏛️", gambarPakaian: "👘", gambarMakanan: "🍲", gambarSenjata: "🔪" },
+        "Sulawesi Tenggara": { pulau: "sulawesi", rumah: "Banua Tonda", pakaian: "Pakaian Buton", makanan: "Sinonggi", senjata: "Keris Buton", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🍚", gambarSenjata: "🗡️" },
+        // Maluku & Papua
+        "Maluku": { pulau: "maluku_papua", rumah: "Baileo", pakaian: "Pakaian Cele", makanan: "Papeda", senjata: "Parang Salawaku", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥣", gambarSenjata: "🛡️" },
+        "Maluku Utara": { pulau: "maluku_papua", rumah: "Sasadu", pakaian: "Pakaian Hibualamo", makanan: "Papeda", senjata: "Parang", gambarRumah: "🏠", gambarPakaian: "👘", gambarMakanan: "🥣", gambarSenjata: "🔪" },
+        "Papua Barat": { pulau: "maluku_papua", rumah: "Honai", pakaian: "Koteka", makanan: "Papeda", senjata: "Panah", gambarRumah: "🏠", gambarPakaian: "👕", gambarMakanan: "🥣", gambarSenjata: "🏹" },
+        "Papua": { pulau: "maluku_papua", rumah: "Honai", pakaian: "Koteka", makanan: "Papeda", senjata: "Panah", gambarRumah: "🏠", gambarPakaian: "👕", gambarMakanan: "🥣", gambarSenjata: "🏹" }
+    };
+
+    let provinsiTersaring = [];
+
+    function filterProvinsi(pulau) {
+        document.querySelectorAll('.pulau-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        const activeBtn = document.querySelector(`.pulau-btn[data-pulau="${pulau}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        provinsiTersaring = Object.keys(semuaProvinsi).filter(prov => semuaProvinsi[prov].pulau === pulau);
+        provinsiTersaring.sort();
+        
+        const grid = document.getElementById('provinsiGrid');
+        grid.innerHTML = '';
+        
+        if (provinsiTersaring.length === 0) {
+            grid.innerHTML = '<div class="empty-state"><span>🗺️</span><p>👈 Silakan pilih pulau terlebih dahulu! 👉</p></div>';
+            return;
+        }
+        
+        provinsiTersaring.forEach(prov => {
+            const card = document.createElement('div');
+            card.className = 'provinsi-card';
+            card.innerHTML = `<span>📍</span> ${prov}`;
+            card.onclick = () => showBudaya(prov);
+            grid.appendChild(card);
+        });
+        
+        const detailDiv = document.getElementById('budayaDetail');
+        detailDiv.classList.remove('show');
+        detailDiv.innerHTML = '';
+    }
+
+    function showBudaya(prov) {
+        const data = semuaProvinsi[prov];
+        const detailDiv = document.getElementById('budayaDetail');
+        detailDiv.innerHTML = `
+            <h3>🏝️ ${prov} 🏝️</h3>
+            <div class="budaya-grid">
+                <div class="budaya-item">
+                    <div class="gambar-budaya">${data.gambarRumah}</div>
+                    <h4>🏠 Rumah Adat</h4>
+                    <p>${data.rumah}</p>
+                </div>
+                <div class="budaya-item">
+                    <div class="gambar-budaya">${data.gambarPakaian}</div>
+                    <h4>👘 Pakaian Adat</h4>
+                    <p>${data.pakaian}</p>
+                </div>
+                <div class="budaya-item">
+                    <div class="gambar-budaya">${data.gambarMakanan}</div>
+                    <h4>🍜 Makanan Khas</h4>
+                    <p>${data.makanan}</p>
+                </div>
+                <div class="budaya-item">
+                    <div class="gambar-budaya">${data.gambarSenjata}</div>
+                    <h4>⚔️ Senjata Tradisional</h4>
+                    <p>${data.senjata}</p>
+                </div>
+            </div>
+        `;
+        detailDiv.classList.add('show');
+        detailDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== AUDIO ====================
+    let soundEnabled = true;
+    let backgroundMusic = null;
+
+    function initAudio() {
+        backgroundMusic = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+        backgroundMusic.loop = true;
+        backgroundMusic.volume = 0.25;
+        
+        backgroundMusic.addEventListener('error', () => {
+            backgroundMusic.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3';
+        });
+    }
+
+    function playSound(type) {
+        if (!soundEnabled) return;
+        const audio = new Audio();
+        if (type === 'correct') {
+            audio.src = 'https://www.myinstants.com/media/sounds/correct-answer.mp3';
+        } else if (type === 'wrong') {
+            audio.src = 'https://www.myinstants.com/media/sounds/wrong-answer-sound-effect.mp3';
+        }
+        audio.volume = 0.5;
+        audio.play().catch(e => console.log('Sound error'));
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('soundToggleBtn');
+        if (soundEnabled) {
+            btn.innerHTML = '🔊 Sound ON';
+            if (backgroundMusic) backgroundMusic.play();
+        } else {
+            btn.innerHTML = '🔇 Sound OFF';
+            if (backgroundMusic) backgroundMusic.pause();
+        }
+    }
+
+    // ==================== GAME ====================
+    const gameSessions = [
+        { name: "🏠 Sesi 1: Rumah Adat", icon: "🏠", questions: [
+            { text: "Rumah Gadang berasal dari daerah mana?", options: ["Jawa Tengah", "Sumatera Barat", "Papua", "Bali"], correct: 1 },
+            { text: "Rumah Honai adalah rumah adat dari?", options: ["Maluku", "NTT", "Papua", "Kalimantan"], correct: 2 },
+            { text: "Rumah Joglo banyak ditemukan di daerah?", options: ["Jawa Tengah", "Sumatera Utara", "Sulawesi Selatan", "Aceh"], correct: 0 },
+            { text: "Rumah Tongkonan berasal dari?", options: ["Toraja", "Minang", "Batak", "Dayak"], correct: 0 },
+            { text: "Rumah Kebaya adalah rumah adat dari?", options: ["Jakarta", "Bandung", "Surabaya", "Medan"], correct: 0 }
+        ]},
+        { name: "👘 Sesi 2: Pakaian Adat", icon: "👘", questions: [
+            { text: "Pakaian adat Ulos berasal dari?", options: ["Sumatera Barat", "Sumatera Utara", "Aceh", "Riau"], correct: 1 },
+            { text: "Baju Bodo adalah pakaian adat dari?", options: ["Sulawesi Selatan", "Jawa Barat", "Papua", "Bali"], correct: 0 },
+            { text: "Koteka adalah pakaian adat dari?", options: ["Kalimantan", "Papua", "Maluku", "NTT"], correct: 1 },
+            { text: "Kebaya adalah pakaian adat yang populer di daerah?", options: ["Jawa", "Sumatera", "Kalimantan", "Sulawesi"], correct: 0 },
+            { text: "Pakaian adat Pangsi berasal dari?", options: ["Jawa Barat", "Jawa Tengah", "Jawa Timur", "Banten"], correct: 0 }
+        ]},
+        { name: "🍜 Sesi 3: Makanan Khas", icon: "🍜", questions: [
+            { text: "Pempek adalah makanan khas dari?", options: ["Palembang", "Padang", "Medan", "Bandung"], correct: 0 },
+            { text: "Rendang berasal dari daerah?", options: ["Jakarta", "Padang", "Makassar", "Surabaya"], correct: 1 },
+            { text: "Gudeg adalah makanan khas dari?", options: ["Solo", "Semarang", "Yogyakarta", "Surabaya"], correct: 2 },
+            { text: "Kerak Telor adalah makanan khas dari?", options: ["Bandung", "Jakarta", "Surabaya", "Medan"], correct: 1 },
+            { text: "Sate Madura berasal dari?", options: ["Jawa Timur", "Jawa Tengah", "Jawa Barat", "Bali"], correct: 0 }
+        ]},
+        { name: "⚔️ Sesi 4: Senjata Tradisional", icon: "⚔️", questions: [
+            { text: "Keris adalah senjata tradisional dari?", options: ["Jawa", "Sumatera", "Bali", "Kalimantan"], correct: 0 },
+            { text: "Mandau adalah senjata khas dari?", options: ["Kalimantan", "Sulawesi", "Sumatera", "Papua"], correct: 0 },
+            { text: "Rencong adalah senjata tradisional dari?", options: ["Aceh", "Padang", "Medan", "Palembang"], correct: 0 },
+            { text: "Kujang adalah senjata tradisional dari?", options: ["Jawa Barat", "Jawa Tengah", "Jawa Timur", "Banten"], correct: 0 },
+            { text: "Badik adalah senjata tradisional dari?", options: ["Sulawesi Selatan", "Sulawesi Utara", "Sulawesi Tengah", "Sulawesi Barat"], correct: 0 }
+        ]},
+        { name: "⭐ Sesi 5: Pancasila & Bhinneka", icon: "⭐", questions: [
+            { text: "Keberagaman budaya Indonesia mencerminkan sila ke berapa Pancasila?", options: ["Sila ke-1", "Sila ke-2", "Sila ke-3", "Sila ke-4"], correct: 2 },
+            { text: "Semboyan 'Bhinneka Tunggal Ika' berarti?", options: ["Bersatu kita teguh", "Berbeda-beda tetap satu", "Tak kenal maka tak sayang", "Di mana bumi dipijak"], correct: 1 },
+            { text: "Sikap yang tepat terhadap keberagaman budaya adalah?", options: ["Merasa budaya sendiri paling baik", "Mengejek budaya lain", "Menghargai dan melestarikan", "Malu dengan budaya sendiri"], correct: 2 }
+        ]}
+    ];
+
+    let currentSession = 0;
+    let currentQuestionInSession = 0;
+    let gameScore = 0;
+    let timerInterval = null;
+    let timeLeft = 15;
+    let gameActive = true;
+
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        if (page === 'materi') {
+            document.getElementById('materiPage').classList.add('active');
+        } else {
+            document.getElementById('gamePage').classList.add('active');
+            if (currentSession === 0 && currentQuestionInSession === 0) {
+                initGame();
+            }
+        }
+    }
+
+    function startGameFromMateri() {
+        currentSession = 0;
+        currentQuestionInSession = 0;
+        gameScore = 0;
+        initGame();
+        showPage('game');
+    }
+
+    function initGame() {
+        renderGameQuestion();
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function startTimer() {
+        stopTimer();
+        timeLeft = 15;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                stopTimer();
+                handleTimeout();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const timerDiv = document.getElementById('gameTimer');
+        if (timerDiv) {
+            timerDiv.innerText = `⏱️ ${timeLeft}s`;
+            if (timeLeft <= 5) timerDiv.classList.add('warning');
+            else timerDiv.classList.remove('warning');
+        }
+    }
+
+    function handleTimeout() {
+        if (!gameActive) return;
+        playSound('wrong');
+        alert('Waktu habis!');
+        moveToNextQuestion();
+    }
+
+    function renderGameQuestion() {
+        if (currentSession >= gameSessions.length) {
+            finishGame();
+            return;
+        }
+        
+        const session = gameSessions[currentSession];
+        if (currentQuestionInSession >= session.questions.length) {
+            showSessionComplete();
+            return;
+        }
+        
+        gameActive = true;
+        const q = session.questions[currentQuestionInSession];
+        const container = document.getElementById('gameContainer');
+        
+        let totalQuestionsInSession = session.questions.length;
+        let totalSoalSemua = gameSessions.reduce((sum, s) => sum + s.questions.length, 0);
+        let soalKe = gameSessions.slice(0, currentSession).reduce((sum, s) => sum + s.questions.length, 0) + currentQuestionInSession + 1;
+        
+        container.innerHTML = `
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-badge">⭐ Skor: <span id="gameScore">${gameScore}</span></div>
+                    <div class="session-box">${session.icon} ${session.name}</div>
+                    <div class="info-badge">📋 Soal ${currentQuestionInSession+1}/${totalQuestionsInSession}</div>
+                    <div class="info-badge">🎯 Total: ${soalKe}/${totalSoalSemua}</div>
+                </div>
+                <div class="timer-box" id="gameTimer">⏱️ 15s</div>
+            </div>
+            <div class="question-area">
+                <div class="question-text">${q.text}</div>
+                <div class="options-grid">
+                    ${q.options.map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx})">${opt}</button>`).join('')}
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-next" onclick="skipQuestion()">⏩ Skip</button>
+            </div>
+        `;
+        
+        startTimer();
+    }
+    
+    function showSessionComplete() {
+        gameActive = false;
+        stopTimer();
+        const session = gameSessions[currentSession];
+        const container = document.getElementById('gameContainer');
+        
+        container.innerHTML = `
+            <div class="session-complete">
+                <h2>🎉 ${session.icon} ${session.name} Selesai! 🎉</h2>
+                <p style="font-size:1.2rem; margin:20px;">Skor sementara: ${gameScore} poin</p>
+                <button class="btn-next-session" onclick="nextSession()">➡️ Lanjut ke ${gameSessions[currentSession+1] ? gameSessions[currentSession+1].name : 'Hasil Akhir'}</button>
+            </div>
+        `;
+    }
+    
+    function nextSession() {
+        currentSession++;
+        currentQuestionInSession = 0;
+        renderGameQuestion();
+    }
+
+    window.checkAnswer = function(selected) {
+        if (!gameActive) return;
+        const session = gameSessions[currentSession];
+        const q = session.questions[currentQuestionInSession];
+        const isCorrect = (selected === q.correct);
+        
+        const btns = document.querySelectorAll('.option-btn');
+        if (isCorrect) {
+            gameScore += 20;
+            playSound('correct');
+            document.getElementById('gameScore').innerText = gameScore;
+            btns[selected].classList.add('correct');
+        } else {
+            playSound('wrong');
+            btns[selected].classList.add('wrong');
+            btns[q.correct].classList.add('correct');
+        }
+        
+        gameActive = false;
+        stopTimer();
+        setTimeout(() => moveToNextQuestion(), 1500);
+    };
+
+    window.skipQuestion = function() {
+        if (!gameActive) return;
+        playSound('wrong');
+        gameActive = false;
+        stopTimer();
+        moveToNextQuestion();
+    };
+
+    function moveToNextQuestion() {
+        currentQuestionInSession++;
+        renderGameQuestion();
+    }
+
+    function finishGame() {
+        stopTimer();
+        const container = document.getElementById('gameContainer');
+        const maxScore = gameSessions.reduce((sum, s) => sum + (s.questions.length * 20), 0);
+        const persentase = (gameScore / maxScore) * 100;
+        
+        let apresiasi = '';
+        let emoji = '';
+        
+        if (persentase >= 90) {
+            apresiasi = '🌟 LUAR BIASA! Kamu Hebat! 🌟';
+            emoji = '🏆🎉✨';
+        } else if (persentase >= 75) {
+            apresiasi = '👍 GOOD JOB! Pertahankan! 👍';
+            emoji = '🎉👏';
+        } else if (persentase >= 60) {
+            apresiasi = '📚 MANTAP! Terus Belajar! 📚';
+            emoji = '📖💪';
+        } else if (persentase >= 40) {
+            apresiasi = '🌱 SEMANGAT! Coba Lagi Ya! 🌱';
+            emoji = '💪🌱';
+        } else {
+            apresiasi = '🌈 TETAP SEMANGAT! Belajar Lagi Yuk! 🌈';
+            emoji = '🌟📖';
+        }
+        
+        container.innerHTML = `
+            <div class="result-area">
+                <h2>🎉 SELAMAT! KAMU TELAH MENYELESAIKAN SEMUA SESI! 🎉</h2>
+                <div class="final-score">⭐ ${gameScore} / ${maxScore} ⭐</div>
+                <div class="apresiasi" style="background: #ffd89b; color: #0a2e22; border-radius: 40px;">
+                    ${apresiasi}<br>
+                    ${emoji}
+                </div>
+                <p style="font-size:1.1rem; margin:20px;">Kamu sekarang lebih tahu tentang budaya Indonesia!<br>Terus lestarikan budaya bangsa ya!</p>
+                <button class="btn-start-game" onclick="resetGame()">🔄 Main Lagi</button>
+                <button class="btn-start-game" onclick="showPage('materi')" style="background:#2e7d64; color:white;">🗺️ Kembali ke Peta</button>
+            </div>
+        `;
+    }
+
+    window.resetGame = function() {
+        currentSession = 0;
+        currentQuestionInSession = 0;
+        gameScore = 0;
+        renderGameQuestion();
+    };
+
+    initAudio();
+    
+    document.body.addEventListener('click', function initSound() {
+        if (backgroundMusic && soundEnabled) {
+            backgroundMusic.play().catch(e => console.log('Play required'));
+        }
+        document.body.removeEventListener('click', initSound);
+    });
+</script>
+</body>
+</html>
